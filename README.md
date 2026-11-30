@@ -27,7 +27,7 @@ The maximum number of simultaneous users for a given Binder repo is 100. For thi
 
 ## Usage
 1. Click the 'Launch Binder' button to load the lab. 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/mongodb/academia-mongodb-lab-python/HEAD?labpath=Contents.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jvanderhyde/academia-mongodb-lab-python.git/HEAD?urlpath=%2Fdoc%2Ftree%2FContents.ipynb)
 
 <!--Badge to launch repo without navigating to specific notebook -->
 <!-- [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/mongodb/academia-mongodb-lab-python/HEAD?labpath=Contents.ipynb)
