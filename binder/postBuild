@@ -3,17 +3,25 @@
 MONGODB_VERSION=$(cat .mongo_version)
 MONGODB_PATH=${CONDA_DIR}/mongodb-$MONGODB_VERSION
 MONGODB_BASE=mongodb-linux-x86_64-ubuntu2404
+MONGOTOOLS_BASE=mongodb-database-tools-ubuntu2404-x86_64
+MONGOTOOLS_VERSION=100.20.1
 
 MONGO_DBPATH=${MONGODB_PATH}/data/db
 
 echo "Download mongodb installer..."
 #https://fastdl.mongodb.org/linux/${MONGODB_BASE}-4.0.16.tgz
 curl --output ${MONGODB_BASE}-${MONGODB_VERSION}.tgz https://fastdl.mongodb.org/linux/${MONGODB_BASE}-${MONGODB_VERSION}.tgz
+curl --output ${MONGOTOOLS_BASE}-${MONGOTOOLS_VERSION}.tgz https://fastdl.mongodb.org/tools/db/${MONGOTOOLS_BASE}-${MONGOTOOLS_VERSION}.tgz
 
 echo "Install mongodb..."
 tar -xvf ${MONGODB_BASE}-${MONGODB_VERSION}.tgz >/dev/null 
 rm ${MONGODB_BASE}-${MONGODB_VERSION}.tgz
 mv ${MONGODB_BASE}-${MONGODB_VERSION} ${MONGODB_PATH}
+
+tar -xvf ${MONGOTOOLS_BASE}-${MONGOTOOLS_VERSION}.tgz >/dev/null
+rm ${MONGOTOOLS_BASE}-${MONGOTOOLS_VERSION}.tgz
+mv ${MONGOTOOLS_BASE}-${MONGOTOOLS_VERSION}/bin/* ${MONGODB_PATH}/bin
+rm -R ${MONGOTOOLS_BASE}-${MONGOTOOLS_VERSION}
 
 mkdir -p $MONGO_DBPATH
 
